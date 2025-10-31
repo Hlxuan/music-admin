@@ -1,0 +1,75 @@
+package com.example.music_admin.controller;
+
+
+import com.example.music_admin.entity.Consumer;
+import com.example.music_admin.service.IConsumerService;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * <p>
+ * 用户 前端控制器
+ * </p>
+ *
+ * @author Hlxuan.
+ * @since 2025-10-17
+ */
+@RestController
+@RequestMapping("/consumer")
+public class ConsumerController {
+
+    //获取业务层对象
+    @Autowired
+    IConsumerService consumerService;
+
+    //json的解析工具
+    ObjectMapper jsonTool = new ObjectMapper();
+
+    //定义一个查询所有用户的请求方法   http://localhost:8085/music/consumer/list
+    @RequestMapping("/list")
+    public String list() throws JsonProcessingException {
+        //定义键值对集合map
+        Map<String, Object> result = new HashMap<>();
+        List<Consumer> list = consumerService.list();
+        //存放结果
+        // key - value
+        result.put("list", list);
+        //返回json 格式的数据
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //定义一个修改用户的请求方法   http://localhost:8085/music/consumer/update  响应json格式的数据
+    @RequestMapping("/update")
+    public String update(@RequestBody Consumer consumer) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //调用了业务层的saveOrUpdate方法  判断是否有id【有id则是修改、没有则是新增】
+        boolean update = consumerService.saveOrUpdate(consumer);
+        // key - value
+        result.put("success", update);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    @RequestMapping("/delete")
+    public String delete(Integer id) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //调用了业务层的removeById方法
+        boolean delete = consumerService.removeById(id);
+        // key - value
+        result.put("success", delete);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+}
