@@ -2,6 +2,7 @@ package com.example.music_admin.controller;
 
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.example.music_admin.entity.Consumer;
 import com.example.music_admin.service.IConsumerService;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -36,19 +37,30 @@ public class ConsumerController {
     //json的解析工具
     ObjectMapper jsonTool = new ObjectMapper();
 
-    //查询user的请求
+    //查询user的请求    http://localhost:8085/music/consumer/list?pageNum=2&size=4
     @RequestMapping("/list")
-    public String query(@RequestParam(required = false, defaultValue = "") String name) throws JsonProcessingException {
+    public String query(
+            @RequestParam(required = false, defaultValue = "") String name,
+            @RequestParam(required = false, defaultValue = "1") Integer pageNum,
+            @RequestParam(required = false, defaultValue = "4") Integer size
+    ) throws JsonProcessingException {
         //map集合【键值对】
         HashMap result = new HashMap<>();
         //构建查询条件
         QueryWrapper<Consumer> wrapper = new QueryWrapper<>();
         //条件：username的like模糊查询
         wrapper.like(name != null && !name.equals(""), "username", name);
-        //调用了业务层的list方法查询列表
-        List<Consumer> list = consumerService.list(wrapper);
+
+        //提供分页对象  页码、每页查询条数
+        Page page = new Page<>(pageNum,size);
+        //调用了业务层的page方法分页查询
+        Page<Consumer> pageResult = consumerService.page(page, wrapper);
+        //从分页的结果对象中获取集合list
+        List<Consumer> list = pageResult.getRecords();
+
         // key - value
         result.put("list", list);
+        result.put("total", pageResult.getTotal());
         //返回json格式的数据【字符串】
         return jsonTool.writeValueAsString(result);
     }
