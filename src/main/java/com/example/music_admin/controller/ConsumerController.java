@@ -1,6 +1,7 @@
 package com.example.music_admin.controller;
 
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.music_admin.entity.Consumer;
 import com.example.music_admin.service.IConsumerService;
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -9,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
@@ -34,16 +36,20 @@ public class ConsumerController {
     //json的解析工具
     ObjectMapper jsonTool = new ObjectMapper();
 
-    //定义一个查询所有用户的请求方法   http://localhost:8085/music/consumer/list
+    //查询user的请求
     @RequestMapping("/list")
-    public String list() throws JsonProcessingException {
-        //定义键值对集合map
-        Map<String, Object> result = new HashMap<>();
-        List<Consumer> list = consumerService.list();
-        //存放结果
+    public String query(@RequestParam(required = false, defaultValue = "") String name) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //构建查询条件
+        QueryWrapper<Consumer> wrapper = new QueryWrapper<>();
+        //条件：username的like模糊查询
+        wrapper.like(name != null && !name.equals(""), "username", name);
+        //调用了业务层的list方法查询列表
+        List<Consumer> list = consumerService.list(wrapper);
         // key - value
         result.put("list", list);
-        //返回json 格式的数据
+        //返回json格式的数据【字符串】
         return jsonTool.writeValueAsString(result);
     }
 
