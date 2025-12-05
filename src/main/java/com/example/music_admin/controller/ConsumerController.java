@@ -8,12 +8,10 @@ import com.example.music_admin.service.IConsumerService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.*;
 
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -87,6 +85,60 @@ public class ConsumerController {
         // key - value
         result.put("success", delete);
         //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //定义一个登录查询用户的请求方法
+    @RequestMapping("/login/status")
+    public String login(String username, String password) throws JsonProcessingException {
+        //响应json格式的数据
+        HashMap result = new HashMap();
+        //构建条件对象
+        QueryWrapper<Consumer> wrapper = new QueryWrapper<>();
+        //条件：登录条件
+        wrapper.eq("username", username);
+        wrapper.eq("password", password);
+        //查询操作
+        Consumer consumer = consumerService.getOne(wrapper);
+        //逻辑判断
+        if (consumer != null) {//登录成功
+            result.put("code", 1);
+            result.put("userMsg", consumer);
+        } else {//登录失败
+            result.put("code", -1);
+        }
+        //返回json格式的String数据
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //注册的请求处理方法-http
+    @RequestMapping(value = "/add", method = RequestMethod.POST)
+    public String add(Consumer consumer) throws JsonProcessingException {
+        //hashmap
+        HashMap result = new HashMap();
+        //判断数据的合法、有效性
+        if (consumer.getUsername() == null || consumer.getUsername().equals("")) {
+            result.put("code", 0);//表示失败
+            result.put("msg", "用户账号名格式，不能为空！！");
+            return jsonTool.writeValueAsString(result);
+        }
+        //时间获取
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String time = dateFormat.format(new Date());
+        consumer.setUpdateTime(time);
+        consumer.setCreateTime(time);
+        //调用业务层来查询是否有用户数据
+        boolean save = consumerService.save(consumer);
+        //返回结果[判断]
+        if (save) {//成功操作
+            result.put("code", 1);//表示成功
+            result.put("msg", "注册成功");
+            result.put("userMsg", consumer);
+        } else {
+            result.put("code", 0);//表示失败
+            result.put("msg", "注册错误");
+        }
+        //返回json格式
         return jsonTool.writeValueAsString(result);
     }
 
