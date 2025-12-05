@@ -45,12 +45,12 @@ public class Song implements Serializable {
     /**
      * 发行时间
      */
-    private LocalDateTime createTime;
+    private String createTime;
 
     /**
      * 修改时间
      */
-    private LocalDateTime updateTime;
+    private String updateTime;
 
     /**
      * 图片

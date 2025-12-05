@@ -45,7 +45,7 @@ public class Singer implements Serializable {
     /**
      * 生日
      */
-    private LocalDateTime birth;
+    private String birth;
 
     /**
      * 地点
