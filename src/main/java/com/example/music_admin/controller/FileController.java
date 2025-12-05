@@ -32,36 +32,43 @@ public class FileController {
     @RequestMapping(value = "/avatar/upload", method = RequestMethod.POST)
     public String uploadImage(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
         //文件上传的路径
-        String path = "/Users/huanglangxuan/Study/music-server/avatorImages/";
+        String path = "/Users/huanglangxuan/Study/music-server/song/";
         //文件上传
-        String result = upload(file, path);
+        HashMap result = upload(file, path);
         //返回文件路径
-        return result;
+        return jsonTool.writeValueAsString(result);
     }
 
-    //提供一个文件上传的接口【音乐-图片】
+    //提供一个文件上传的接口【音乐-图片】  {name: 'food2.jpeg', url: 'imageMogr2/thumbnail/360x360/format'}
     @RequestMapping(value = "/music/upload", method = RequestMethod.POST)
     public String uploadMusic(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
         //文件上传的路径
-        String path = "/Users/huanglangxuan/Study/music-server/song/";
+        String path = "E:\\music-server\\song\\";
         //文件上传
-        String result = upload(file, path);
+        HashMap result = upload(file, path);
+        result.put("name", result.get("path"));
+        result.put("url", result.get("path"));
         //返回文件路径
-        return result;
+        return jsonTool.writeValueAsString(result);
     }
 
     //文件上传的方法
-    public String upload(MultipartFile file, String path) throws JsonProcessingException {
+    public HashMap upload(MultipartFile file, String path) throws JsonProcessingException {
         //请求结果map的定义
         HashMap result = new HashMap();
         //文件非空校验
         if (file.isEmpty()) {
             result.put("success", false);
             result.put("message", "上传文件为空");
-            return jsonTool.writeValueAsString(result);
+            return result;
         }
         //获取文件名【生成唯一的文件名】 【1、uuid获取文件名 2、获取文件的后缀】
-        String fileName = UUID.randomUUID().toString().replace("-", "") + file.getOriginalFilename();
+        String fileName = "";
+        if (path.contains("song")) {
+            fileName = file.getOriginalFilename();
+        } else {
+            fileName = UUID.randomUUID().toString().replace("-", "") + file.getOriginalFilename();
+        }
         //构建文件对象
         File dest = new File(path + fileName);
         //写出文件【上传文件到本地硬盘】
@@ -71,9 +78,9 @@ public class FileController {
             //文件上传路径的判断
             if (path.contains("avatorImages")) {
                 result.put("path", "/music/avatorImages/" + fileName);
-            } else if (path.contains("/song")) {
+            } else if (path.contains("song")) {
                 result.put("path", "/music/song/" + fileName);
-            } else if (path.contains("/img/")) {
+            } else if (path.contains("img/")) {
                 result.put("path", "/music/img/songPic/" + fileName);
             } else {
                 result.put("path", "/music/upload/" + fileName);
@@ -85,7 +92,8 @@ public class FileController {
             result.put("message", "上传文件失败，请稍后重试");
         }
         //返回文件路径
-        return jsonTool.writeValueAsString(result);
+        return result;
     }
+
 
 }
