@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
@@ -42,6 +43,23 @@ public class SongController {
         // key - value
         result.put("list", list);
         //返回json格式的数据【字符串】
+        ObjectMapper jsonTool = new ObjectMapper();
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //根据歌曲名查询歌曲的请求处理方法-http
+    @RequestMapping(value = "/singerName/detail", method = RequestMethod.GET)
+    public String singerNameDetail(String name) throws JsonProcessingException {
+        //hashmap
+        HashMap result = new HashMap();
+        //查询条件like[模糊查询]
+        QueryWrapper<Song> wrapper = new QueryWrapper<>();
+        wrapper.like("name", name);
+        //返回中间表的数据集合
+        List<Song> list = songService.list(wrapper);
+        //存放集合数据
+        result.put("list", list);
+        //返回json格式
         ObjectMapper jsonTool = new ObjectMapper();
         return jsonTool.writeValueAsString(result);
     }
