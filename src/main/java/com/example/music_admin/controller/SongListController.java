@@ -63,4 +63,20 @@ public class SongListController {
         return jsonTool.writeValueAsString(result);
     }
 
+    //根据风格查询歌单的请求    http://localhost:8085/music/song-list/index_songList
+    @RequestMapping("/style/detail")
+    public String queryStyleDetail(String style) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //条件构造
+        QueryWrapper<SongList> wrapper = new QueryWrapper<>();
+        wrapper.like("style", style);
+        //查询wrapper
+        List<SongList> list = songListService.list(wrapper);
+        // key - value
+        result.put("list", list);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
 }
