@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.HashMap;
@@ -76,6 +77,22 @@ public class SongListController {
         // key - value
         result.put("list", list);
         //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //歌单根据title进行歌单模糊查询的请求处理方法-http
+    @RequestMapping(value = "/likeTitle/detail", method = RequestMethod.GET)
+    public String likeTitleDetail(String title) throws JsonProcessingException {
+        //hashmap
+        HashMap result = new HashMap();
+        //
+        QueryWrapper<SongList> wrapper = new QueryWrapper<>();
+        wrapper.like("title", title);
+        // 条件查询-title进行歌单模糊查询
+        List<SongList> list = songListService.list(wrapper);
+        //存放集合数据
+        result.put("list", list);
+        //返回json格式
         return jsonTool.writeValueAsString(result);
     }
 
