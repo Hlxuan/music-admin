@@ -3,6 +3,7 @@ package com.example.music_admin.controller;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.example.music_admin.entity.Song;
+import com.example.music_admin.entity.SongList;
 import com.example.music_admin.service.ISongService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -60,6 +61,24 @@ public class SongController {
         //存放集合数据
         result.put("list", list);
         //返回json格式
+        ObjectMapper jsonTool = new ObjectMapper();
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //查询歌曲的请求    http://localhost:8085/music/song-list/detail?id=${songId}
+    @RequestMapping("/detail")
+    public String detail(Integer id) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //条件
+        QueryWrapper<Song> wrapper = new QueryWrapper<>();
+        //根据歌单id查询
+        wrapper.eq("id", id);
+        //查询
+        Song song = songService.getOne(wrapper);
+        // key - value
+        result.put("song", song);
+        //返回json格式的数据【字符串】
         ObjectMapper jsonTool = new ObjectMapper();
         return jsonTool.writeValueAsString(result);
     }
