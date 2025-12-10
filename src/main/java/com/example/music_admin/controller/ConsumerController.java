@@ -158,4 +158,27 @@ public class ConsumerController {
         return json.writeValueAsString(result);
     }
 
+    //根据id修改-或者新增数据  @RequestBody将接受到的json格式的数据进行反序列化
+// http://localhost:8085/music/consumer/client/update?username=test&password=123
+    @RequestMapping("/client/update")
+    public String updateClient(Consumer consumer) throws JsonProcessingException {
+        //map键值对集合
+        HashMap result = new HashMap<>();
+        //非空判断
+        if (consumer.getUsername() == null || consumer.getUsername().equals("")) {
+            result.put("code", -1);//表示失败
+            result.put("msg", "用户账号名格式，不能为空！！");
+            return jsonTool.writeValueAsString(result);
+        }
+        //创建时间
+        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+        String time = dateFormat.format(new Date());
+        consumer.setUpdateTime(time);
+        //saveOrUpdate方法【新增、修改：根据有没有id进行判断】
+        boolean update = consumerService.saveOrUpdate(consumer);
+        result.put("code", update ? 1 : -1);//表示失败
+        //返回json格式的数据
+        return jsonTool.writeValueAsString(result);
+    }
+
 }
