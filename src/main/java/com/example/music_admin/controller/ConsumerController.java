@@ -142,4 +142,20 @@ public class ConsumerController {
         return jsonTool.writeValueAsString(result);
     }
 
+    //主键查询consumer的请求处理方法-http
+    @RequestMapping(value = "/detail", method = RequestMethod.GET)
+    public String detail(Integer id) throws JsonProcessingException {
+        //hashmap
+        HashMap result = new HashMap();
+        //根据主键id查询用户
+        Consumer consumer = consumerService.getById(id);
+        // key - value
+        result.put("code", 1);//成功
+        //存放登录成功后的对象数据
+        result.put("consumer", consumer);
+        //返回json格式的数据【字符串】
+        ObjectMapper json = new ObjectMapper();
+        return json.writeValueAsString(result);
+    }
+
 }
