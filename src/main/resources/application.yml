@@ -11,3 +11,8 @@ server:
   port: 8085
   servlet:
     context-path: /music
+servlet:
+  multipart:
+    max-file-size: 10MB        # 单个文件最大10MB
+    max-request-size: 50MB     # 单次请求总文件最大50MB
+    enabled: true              # 开启文件上传支持

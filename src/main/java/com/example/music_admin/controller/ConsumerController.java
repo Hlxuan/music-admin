@@ -9,7 +9,10 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
@@ -178,6 +181,48 @@ public class ConsumerController {
         boolean update = consumerService.saveOrUpdate(consumer);
         result.put("code", update ? 1 : -1);//表示失败
         //返回json格式的数据
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //用户头像修改的请求处理方法-http
+    @RequestMapping(value = "/avatar/update", method = RequestMethod.POST)
+    public String avatarUpdate(@RequestParam("file") MultipartFile avatarFile, @RequestParam("id") Integer id) throws JsonProcessingException {
+        //hashmap
+        HashMap result = new HashMap();
+        //判断文件是否为空
+        if (avatarFile.isEmpty()) {
+            result.put("code", 0);//表示失败
+            result.put("msg", "文件上传失败！！");
+            return jsonTool.writeValueAsString(result);
+        }
+        //文件名获取
+        String fileName = System.currentTimeMillis() + avatarFile.getOriginalFilename();
+        System.out.println("fileName=" + fileName);
+        String filePath = "/Users/huanglangxuan/Study/music-server/avatorImages/";
+        //创建文件对象
+        File dest = new File(filePath + fileName);
+        //实现文件上传
+        try {
+            avatarFile.transferTo(dest);//文件上传拷贝的方法transferTo
+            //修改用户数据
+            Consumer consumer = new Consumer();
+            consumer.setId(id);
+            consumer.setAvator("/music/avatorImages/" + fileName);
+            //
+            boolean update = consumerService.updateById(consumer);
+            //返回结果[判断]
+            if (update) {//成功操作
+                result.put("code", 1);//表示成功
+                result.put("msg", "修改头像成功");
+                result.put("avator", "/music/avatorImages/" + fileName);
+            } else {
+                result.put("code", 0);//表示失败
+                result.put("msg", "修改头像错误");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        //返回json格式
         return jsonTool.writeValueAsString(result);
     }
 
