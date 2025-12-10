@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 
 import org.springframework.web.bind.annotation.RestController;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 
@@ -46,6 +48,21 @@ public class CommentController {
         // key - value
         result.put("code", 1);
         result.put("list", list);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    @RequestMapping("/add")
+    public String add(Comment comment) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //获取当前时间
+        String date = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss").format(new Date());
+        comment.setCreateTime(date);
+        //提交数据
+        boolean save = commentService.save(comment);
+        // key - value
+        result.put("code", save ? 1 : -1);
         //返回json格式的数据【字符串】
         return jsonTool.writeValueAsString(result);
     }
