@@ -117,11 +117,11 @@ public class FileController {
             //文件上传路径的判断
             if (path.contains("avatorImages")) {
                 result.put("path", "/music/avatorImages/" + fileName);
+            }  else if (path.contains("img/songPic")) {
+                result.put("path", "/music/img/songPic/" + fileName);
             } else if (path.contains("song")) {
                 result.put("path", "/music/song/" + fileName);
-            } else if (path.contains("img/songPic")) {
-                result.put("path", "/music/img/songPic/" + fileName);
-            } else if (path.contains("img/singerPic")) {
+            }else if (path.contains("img/singerPic")) {
                 result.put("path", "/music/img/singerPic/" + fileName);
             }  else if (path.contains("img/songListPic")) {
                 result.put("path", "/music/img/songListPic/" + fileName);
