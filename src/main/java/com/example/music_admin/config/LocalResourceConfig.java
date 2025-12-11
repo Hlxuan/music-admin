@@ -10,6 +10,7 @@ public class LocalResourceConfig implements WebMvcConfigurer {
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
         registry.addResourceHandler("/avatorImages/**").addResourceLocations("file:/Users/huanglangxuan/Study/music-server/avatorImages/");
+        registry.addResourceHandler("/img/singerPic/**").addResourceLocations("file:/Users/huanglangxuan/Study/music-server/img/singerPic/");
         registry.addResourceHandler("/img/songPic/**").addResourceLocations("file:/Users/huanglangxuan/Study/music-server/img/songPic/");
         registry.addResourceHandler("/img/**").addResourceLocations("file:/Users/huanglangxuan/Study/music-server/img/");
         registry.addResourceHandler("/song/**").addResourceLocations("file:/Users/huanglangxuan/Study/music-server/song/");

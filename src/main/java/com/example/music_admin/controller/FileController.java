@@ -32,18 +32,57 @@ public class FileController {
     @RequestMapping(value = "/avatar/upload", method = RequestMethod.POST)
     public String uploadImage(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
         //文件上传的路径
-        String path = "/Users/huanglangxuan/Study/music-server/song/";
+        String path = "/Users/huanglangxuan/Study/music-server/avatorImages/";
         //文件上传
         HashMap result = upload(file, path);
         //返回文件路径
         return jsonTool.writeValueAsString(result);
     }
 
-    //提供一个文件上传的接口【音乐-图片】  {name: 'food2.jpeg', url: 'imageMogr2/thumbnail/360x360/format'}
+    //提供一个文件上传的接口【音乐】
     @RequestMapping(value = "/music/upload", method = RequestMethod.POST)
     public String uploadMusic(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
         //文件上传的路径
-        String path = "E:\\music-server\\song\\";
+        String path = "/Users/huanglangxuan/Study/music-server/song/";
+        //文件上传
+        HashMap result = upload(file, path);
+        result.put("name", result.get("path"));
+        result.put("url", result.get("path"));
+        //返回文件路径
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //提供一个歌手图片上传的接口【音乐-图片】  {name: 'food2.jpeg', url: 'imageMogr2/thumbnail/360x360/format'}
+    @RequestMapping(value = "/singer/upload", method = RequestMethod.POST)
+    public String uploadSingerImage(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
+        //文件上传的路径
+        String path = "/Users/huanglangxuan/Study/music-server/img/singerPic/";
+        //文件上传
+        HashMap result = upload(file, path);
+        result.put("name", result.get("path"));
+        result.put("url", result.get("path"));
+        //返回文件路径
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //提供一个歌曲图片上传的接口【音乐-图片】  {name: 'food2.jpeg', url: 'imageMogr2/thumbnail/360x360/format'}
+    @RequestMapping(value = "/song/upload", method = RequestMethod.POST)
+    public String uploadSongImage(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
+        //文件上传的路径
+        String path = "/Users/huanglangxuan/Study/music-server/img/songPic/";
+        //文件上传
+        HashMap result = upload(file, path);
+        result.put("name", result.get("path"));
+        result.put("url", result.get("path"));
+        //返回文件路径
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //提供一个歌单图片上传的接口【音乐-图片】  {name: 'food2.jpeg', url: 'imageMogr2/thumbnail/360x360/format'}
+    @RequestMapping(value = "/songlist/upload", method = RequestMethod.POST)
+    public String uploadSongListImage(@RequestParam("file") MultipartFile file) throws JsonProcessingException {
+        //文件上传的路径
+        String path = "/Users/huanglangxuan/Study/music-server/img/songListPic/";
         //文件上传
         HashMap result = upload(file, path);
         result.put("name", result.get("path"));
@@ -80,8 +119,12 @@ public class FileController {
                 result.put("path", "/music/avatorImages/" + fileName);
             } else if (path.contains("song")) {
                 result.put("path", "/music/song/" + fileName);
-            } else if (path.contains("img/")) {
+            } else if (path.contains("img/songPic")) {
                 result.put("path", "/music/img/songPic/" + fileName);
+            } else if (path.contains("img/singerPic")) {
+                result.put("path", "/music/img/singerPic/" + fileName);
+            }  else if (path.contains("img/songListPic")) {
+                result.put("path", "/music/img/songListPic/" + fileName);
             } else {
                 result.put("path", "/music/upload/" + fileName);
             }
