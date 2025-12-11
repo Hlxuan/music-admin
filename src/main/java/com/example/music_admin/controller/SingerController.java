@@ -3,12 +3,14 @@ package com.example.music_admin.controller;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.music_admin.entity.Consumer;
 import com.example.music_admin.entity.Singer;
 import com.example.music_admin.entity.Singer;
 import com.example.music_admin.service.ISingerService;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import org.springframework.web.bind.annotation.RequestParam;
@@ -71,6 +73,31 @@ public class SingerController {
         List<Singer> listSongs = singerService.list(queryWrapper);
         // key - value
         result.put("list", listSongs);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    //定义一个修改歌手的请求方法   http://localhost:8085/music/singer/update  响应json格式的数据
+    @RequestMapping("/update")
+    public String update(@RequestBody Singer singer) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //调用了业务层的saveOrUpdate方法  判断是否有id【有id则是修改、没有则是新增】
+        boolean update = singerService.saveOrUpdate(singer);
+        // key - value
+        result.put("success", update);
+        //返回json格式的数据【字符串】
+        return jsonTool.writeValueAsString(result);
+    }
+
+    @RequestMapping("/delete")
+    public String delete(Integer id) throws JsonProcessingException {
+        //map集合【键值对】
+        HashMap result = new HashMap<>();
+        //调用了业务层的removeById方法
+        boolean delete = singerService.removeById(id);
+        // key - value
+        result.put("success", delete);
         //返回json格式的数据【字符串】
         return jsonTool.writeValueAsString(result);
     }
